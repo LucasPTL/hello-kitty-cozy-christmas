@@ -155,6 +155,39 @@
     hairline: '#5f4937'
   };
 
+  // Cyber-hacking Christmas override: phosphor room, amber fire, neon accents.
+  Object.assign(P, {
+    void: '#02060a',
+    wallDeep: '#03100f', wall: '#061a19', wallMid: '#0a2321', wallHi: '#0e2f2b', wallWarm: '#123a33',
+    paper: '#061414', paperDot: '#0a2320', paperHi: '#10332d',
+    floorDeep: '#020806', floor: '#061511', floorMid: '#0a1e19', floorHi: '#12352b', floorLine: '#010403',
+    trim: '#0e3b32', trimHi: '#1a5e50', trimDeep: '#041a17', brass: '#9e8a42', brassHi: '#ffe08a',
+    brickDeep: '#061a19', brick: '#0c2a26', brick2: '#123a32', brickHi: '#1a4e40', brickWarm: '#236655', brickHot: '#3a8f72', mortar: '#020a09',
+    stoneDeep: '#05130f', stone: '#0b211b', stoneHi: '#12352a', stoneWarm: '#1d4f3c', soot: '#010504', soot2: '#03100d', sootHi: '#061a15',
+    woodDeep: '#05100c', wood: '#0c241a', woodMid: '#123322', woodHi: '#1c4a2f', woodHot: '#2b6b45',
+    logDark: '#04100b', log: '#0d2417', log2: '#15351f', logHi: '#20502d', logEmber: '#9a4a1f',
+    emberDeep: '#5a1508', ember: '#c02f10', emberHot: '#ff6a1a', emberGold: '#ffc75e',
+    fireDeep: '#70150c', fireRed: '#d22f12', fireOrange: '#ff6a1a', fireAmber: '#ffb13c', fireGold: '#ffd36e', firePale: '#fff0b8', fireWhite: '#fff9e6',
+    night: '#020b12', night2: '#041a24', night3: '#082c3a', night4: '#0e4552',
+    moon: '#c8fff2', moonlight: '#c8fff2', moonPale: '#f4fffd',
+    snow: '#b9ffe9', snow2: '#7ce8cc', snow3: '#41a894', frost: '#d8fff5',
+    frame: '#06221d', frameHi: '#0e4136', frameHi2: '#17604f',
+    evergreen0: '#04140d', evergreen1: '#072015', evergreen2: '#0a2d1b', evergreen3: '#0e3f24', evergreen4: '#14602f', evergreen5: '#25a34a', evergreenHi: '#71ff9e',
+    pineDark: '#04140c', pine: '#0a2816', pineHi: '#155c2c', trunk: '#102016', trunkHi: '#1b3a24', trunkDark: '#05100a',
+    crimsonDeep: '#3b0618', crimson: '#7a0e2a', redDeep: '#8a1034', red: '#d61e52', redHi: '#ff5f8a', redGlow: '#ffb0c4',
+    roseDeep: '#6a1240', rose: '#b51f70', roseHi: '#ff5cad', pink: '#ff8fc6', pinkHi: '#ffc0dc', pinkPale: '#ffe0ee', blush: '#ff8fa6',
+    goldDeep: '#5a3c0e', gold: '#b48622', goldHi: '#e6b84a', goldLight: '#ffd97a', goldPale: '#fff2bf',
+    ivoryDeep: '#3f7f70', ivory: '#8fe8d4', cream: '#c9fff0', creamHi: '#e8fff8', whiteWarm: '#f4fffd', white: '#ffffff',
+    furShade: '#b9f7e3', furShade2: '#7edcc4', furCool: '#baf7ff', furWarm: '#e8fff8',
+    eye: '#031311', eyeHi: '#f7fffd', nose: '#ffd36e', noseHi: '#fff1b0', noseDeep: '#b07a25',
+    stem: '#1a6a3c', stemHi: '#3fbf72', leaf: '#2a8a4a', leafHi: '#6dff9e', leafDeep: '#0a3a22',
+    bouquetPale: '#eafff8', bouquetBlue: '#6de8ff', bouquetYellow: '#ffd96e', bouquetYellowHi: '#fff2b8',
+    ribbon: '#ff3f87', ribbonHi: '#ff9cc1', ribbonDeep: '#7a0e3a',
+    cocoa: '#0e4a3f', cocoaCream: '#c9fff0', glass: '#6de8ff', shadow: '#010604', hairline: '#0e4a3f',
+    holo: '#d7fff4', holo2: '#9bf7dd', holoHi: '#f6fffd', holoEdge: '#5effd6', holoDeep: '#0b5f51', holoInk: '#031f1b',
+    neonGreen: '#6dff9e', neonCyan: '#5df7ff', neonPink: '#ff4fa8', neonAmber: '#ffc46b'
+  });
+
   const colorList = [];
   const colorIndex = new Map();
 

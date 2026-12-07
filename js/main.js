@@ -262,62 +262,16 @@
     }
   }
 
-  function drawHeadGlow(ctx, dx, dy) {
-    const geo = root.kittyHead;
-    if (!geo) return;
-    const h = geo.head;
-    const cx = R.ox + h.cx * R.cellW + dx;
-    const cy = R.oy + h.cy * R.cellH + dy;
-
-    // a breath of warm light around the head
+  function drawHeadGlow(ctx, cx, cy) {
+    // cold projection halo behind the high-density ASCII portrait
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
-    const halo = ctx.createRadialGradient(cx, cy, R.cellW * 6, cx, cy, R.cellW * 19);
-    halo.addColorStop(0, 'rgba(255,236,214,0.065)');
-    halo.addColorStop(1, 'rgba(255,200,170,0)');
+    const halo = ctx.createRadialGradient(cx, cy, R.cellW * 3, cx, cy, R.cellW * 18);
+    halo.addColorStop(0, 'rgba(94,255,214,0.16)');
+    halo.addColorStop(0.48, 'rgba(54,220,190,0.065)');
+    halo.addColorStop(1, 'rgba(24,120,120,0)');
     ctx.fillStyle = halo;
-    ctx.fillRect(cx - R.cellW * 19, cy - R.cellH * 26, R.cellW * 38, R.cellH * 52);
-    ctx.restore();
-
-    // the face itself is a soft cream light, clipped exactly to the head + ears
-    ctx.save();
-    ctx.beginPath();
-    const N = 2.6;
-    const steps = 80;
-    for (let i = 0; i <= steps; i++) {
-      const ang = (i / steps) * TAU;
-      const co = Math.cos(ang);
-      const si = Math.sin(ang);
-      const px = cx + Math.sign(co) * Math.pow(Math.abs(co), 2 / N) * h.rx * R.cellW;
-      const py = cy + Math.sign(si) * Math.pow(Math.abs(si), 2 / N) * h.ry * R.cellH;
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-    for (const ear of geo.ears) {
-      ctx.moveTo(R.ox + ear[0][0] * R.cellW + dx, R.oy + ear[0][1] * R.cellH + dy);
-      for (let i = 1; i < ear.length; i++) {
-        ctx.lineTo(R.ox + ear[i][0] * R.cellW + dx, R.oy + ear[i][1] * R.cellH + dy);
-      }
-      ctx.closePath();
-    }
-    ctx.clip();
-    const light = ctx.createRadialGradient(
-      cx - R.cellW * 3.2, cy - R.cellH * 2.2, R.cellH * 1.4,
-      cx, cy, R.cellW * 18
-    );
-    light.addColorStop(0, 'rgba(255,255,255,0.99)');
-    light.addColorStop(0.5, 'rgba(255,252,247,0.96)');
-    light.addColorStop(0.8, 'rgba(251,245,239,0.92)');
-    light.addColorStop(1, 'rgba(240,231,226,0.84)');
-    ctx.fillStyle = light;
-    ctx.fillRect(R.ox + 60 * R.cellW + dx, R.oy + 9 * R.cellH + dy, 40 * R.cellW, 26 * R.cellH);
-    // a soft rose shadow gives the face form instead of a flat disc
-    const shade = ctx.createLinearGradient(cx - R.cellW * 10, cy - R.cellH * 6, cx + R.cellW * 12, cy + R.cellH * 9);
-    shade.addColorStop(0, 'rgba(255,220,200,0)');
-    shade.addColorStop(0.6, 'rgba(238,190,177,0.06)');
-    shade.addColorStop(1, 'rgba(210,150,140,0.16)');
-    ctx.fillStyle = shade;
-    ctx.fillRect(R.ox + 60 * R.cellW + dx, R.oy + 9 * R.cellH + dy, 40 * R.cellW, 26 * R.cellH);
+    ctx.fillRect(cx - R.cellW * 19, cy - R.cellH * 22, R.cellW * 38, R.cellH * 44);
     ctx.restore();
   }
 
@@ -332,8 +286,8 @@
       const col = Math.round(x);
       const r = Math.round(row);
       if (!scene.insideWindowGlass(col, r)) continue;
-      const ch = f.bright > 0.8 ? '+' : f.bright > 0.5 ? '.' : "'";
-      const hex = f.bright > 0.7 ? P.snow : f.bright > 0.32 ? P.snow2 : P.snow3;
+      const ch = f.bright > 0.82 ? '1' : f.bright > 0.55 ? '0' : f.bright > 0.3 ? '.' : "'";
+      const hex = f.bright > 0.7 ? P.snow : f.bright > 0.36 ? P.neonCyan : P.snow3;
       blitCell(ch, hex, col, r, f.bright > 0.8 ? 1 : 0);
     }
   }
@@ -1027,11 +981,11 @@
     const mistX = Math.round(Math.sin(a * 2 + 3.4) * R.cellW * 0.22);
     const mistY = Math.round(Math.sin(a * 2 + 3.0) * R.cellH * 0.05);
 
-    if (!characterCache) buildCharacterCaches();
-    ctx.drawImage(characterCache.body, 0, breath);
-    drawHeadGlow(ctx, headX, headY);
+    R.drawLayer(ctx, layers.body, 0, breath);
+    R.drawLayer(ctx, layers.bouquet, bouqX, bouqY);
+    R.drawLayer(ctx, layers.paws, bouqX, bouqY);
+    drawHeadGlow(ctx, R.ox + 80 * R.cellW + headX, R.oy + 23.5 * R.cellH + headY);
     R.drawLayer(ctx, blink(phase) ? layers.headBlink : layers.headOpen, headX, headY);
-    ctx.drawImage(blink(phase) ? characterCache.faceClosed : characterCache.faceOpen, headX, headY);
     R.drawLayer(ctx, layers.mistletoe, mistX, mistY);
 
     drawFire(phase);
@@ -1095,7 +1049,6 @@
     const h = Math.max(180, Math.round(rect.height));
     R.init(canvas, w, h, 1.75);
     buildLayers();
-    buildCharacterCaches();
     render();
   }
 
