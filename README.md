@@ -1,5 +1,9 @@
 # Hello Kitty · Cozy Christmas
 
+**Demo ao vivo:** https://hello-kitty-cozy-christmas.vercel.app
+
+**Repositório:** https://github.com/LucasPTL/hello-kitty-cozy-christmas
+
 Uma pequena ilustração natalina animada, desenhada com **caracteres ASCII imprimíveis**,
 cores por célula e luz. Hello Kitty espera sentada com um buquê, entre uma lareira acesa e uma
 árvore de Natal, em um loop contínuo de **11 segundos**.
