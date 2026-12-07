@@ -4,15 +4,16 @@
 
 **Repositório:** https://github.com/LucasPTL/hello-kitty-cozy-christmas
 
-Uma pequena ilustração natalina animada, desenhada com **caracteres ASCII imprimíveis**,
-cores por célula e luz. Hello Kitty espera sentada com um buquê, entre uma lareira acesa e uma
-árvore de Natal, em um loop contínuo de **11 segundos**.
+Uma pequena ilustração natalina animada. A sala, a lareira, a árvore e a neve são
+**caracteres ASCII imprimíveis**, com cor por célula e luz. A Hello Kitty foi **desenhada em
+canvas** — sem arquivos de imagem — para manter o rosto, o laço e o buquê legíveis e fofos.
+Ela espera sentada entre a lareira e a árvore, em um loop contínuo de **11 segundos**.
 
 A peça usa uma grade de **160 × 54** células com proporção de célula 0,6 (16:9), renderizada
-em Canvas 2D. Não há imagens, sprites, emojis ou formas Unicode no desenho. Todos os objetos,
-contornos, texturas de pontos, olhos, nariz, bigodes e o laço são glifos ASCII. O rosto recebe
-uma luz creme recortada na silhueta da cabeça — a mesma lógica de iluminação da lareira — e a
-textura de matriz de pontos por cima é ASCII. A página não carrega nenhum arquivo de imagem.
+em Canvas 2D. Não há arquivos de imagem, sprites, emojis ou formas Unicode externas. A sala e
+os objetos são glifos ASCII; a personagem combina um contorno pontilhado e textura de matriz de
+pontos na cabeça com traços vetoriais no rosto, no vestido e no buquê. A página não carrega
+nenhum arquivo de imagem.
 
 ## Executar
 
@@ -47,37 +48,38 @@ js/colors.js   paleta, utilidades de cor e registro de cores
 js/grid.js     grade de células, glifos, desenho procedural e hash determinístico
 js/render.js   medição do palco, cache de sprites de glifos, camadas, véu e brilho
 js/scene.js    sala, janela, lareira, tijolos, manto, meias, tapete e fundo
-js/kitty.js    Hello Kitty, laço, vestido, braços, buquê, folhas, fita e visco
+js/kitty.js    cabeça pontilhada e formas da personagem (rosto, laço, vestido, buquê)
 js/tree.js     árvore em camadas, enfeites, guirlanda, estrela, saia e presentes
-js/main.js     relógio de 11 s, fogo, brasas, luzes, neve, poeira, pausa, UI e métricas
+js/main.js     relógio de 11 s, fogo, brasas, luzes, neve, poeira, personagem, pausa, UI e métricas
 ```
 
-- **Rosto em matriz de pontos:** contorno de pérolas, textura de pontinhos em marfim, olhos
-  pequenos com brilho, nariz mínimo, bigodes curtos e bochechas rosadas. O laço rosa fica sobre
-  a orelha direita, deixando só a orelha esquerda aparente — a silhueta clássica da personagem.
-- **Camadas pré-assadas:** fundo, árvore, presentes, corpo, buquê, patas, cabeça (aberta e
-  piscando), visco, interior da lareira e lenha são renderizados uma vez por tamanho de tela.
-  O quadro só redesenha o que se move.
+- **Personagem desenhada:** a cabeça tem uma base de luz branca recortada, contorno pontilhado e
+  textura de matriz de pontos; olhos, nariz, sorriso, bochechas, bigodes e laço são traços limpos
+  desenhados em canvas — com contorno escuro e brilho — para o rosto funcionar de perto e de
+  longe. O vestido, as mangas, as patas, as flores e a fita do buquê também são desenhados.
+- **Camadas pré-assadas:** fundo, árvore, presentes, cabeça pontilhada, visco, interior da lareira
+  e lenha são renderizados uma vez por tamanho de tela. O corpo e o rosto da personagem têm caches
+  próprios (rosto aberto e piscando), desenhados uma vez e apenas deslocados no quadro.
 - **Cache de glifos:** cada combinação de caractere, cor, brilho e peso é desenhada uma vez em
-  um pequeno sprite e depois apenas copiada. O "peso" permite traços mais densos no laço e
-  nos enfeites sem sair do ASCII.
+  um pequeno sprite e depois apenas copiada. O "peso" permite traços mais densos nos enfeites
+  da árvore e nos objetos da sala.
 - **Loop determinístico:** todas as oscilações são harmônicos inteiros do ângulo do loop;
   partículas (neve, brasas, poeira) usam ciclos inteiros. Por isso o primeiro e o último
   quadro são visualmente equivalentes (medido: 5 pixels diferentes em 636.870).
 - **Movimento:** chamas em línguas separadas e brasas subindo; luzes da árvore piscando; estrela
-  pulsando; neve atrás da árvore; poeira no ar; Kitty piscando, respirando, balançando a cabeça
-  e o laço; o buquê e o visco oscilam em fases próprias; a árvore tem uma oscilação de 1 px.
+  pulsando; neve atrás da árvore; poeira no ar; Kitty piscando, respirando e balançando a cabeça
+  com o laço; o visco oscila em fase própria; a árvore tem uma oscilação de 1 px.
 - **Luz:** camadas estáticas + dois halos quentes da lareira + uma lavagem direcional de luz +
-  véu pré-assado com vinheta e grão gerado em código. O rosto tem uma luz creme recortada,
-  seguida pela textura e pelas feições em ASCII.
+  véu pré-assado com vinheta e grão gerado em código. O rosto tem uma base de luz branca
+  recortada, seguida pelo contorno pontilhado e pelos traços.
 
 ## Direção de arte
 
 - **Assunto:** Hello Kitty redonda e serena, de olhos pequenos e laço rosa, com um buquê.
 - **Sensação:** calor silencioso, uma página de livro infantil que prende a respiração.
 - **Movimento:** respiração, piscadas e pequenas oscilações; fogo, brasas, neve, luzes.
-- **Superfície:** campo de glifos composto à mão + geradores procedurais, cor por célula,
-  textura de matriz de pontos e luz recortada.
+- **Superfície:** campo de glifos composto à mão + geradores procedurais na sala; personagem em
+  traço limpo com contorno pontilhado e textura de matriz de pontos na cabeça.
 - **Paleta:** vazio marrom quase preto, marfim quente, laranja de brasa, rosa/ouro, verde‑abeto
   e azul de janela. A luz da lareira aquece o lado esquerdo; a árvore ilumina o direito.
 
@@ -86,12 +88,15 @@ js/main.js     relógio de 11 s, fogo, brasas, luzes, neve, poeira, pausa, UI e 
 - Chrome/Chromium via Playwright, headless, canvas de 1065 × 598: **60 fps** medidos por
   timestamps de `requestAnimationFrame` no painel de debug.
 - Desktop 1440 × 900 e 1280 × 800; mobile 390 × 844; tela cheia 1440 × 900.
+- Mobile 390 × 844 (DPR 2, headless/software): **~54 fps**; desktop: **60 fps**. Sem erros de
+  console.
 - Pausa: 0 pixels de diferença após 2 s, sem avanço de fase; retomada continua do ponto.
 - `prefers-reduced-motion`: inicia em repouso, quadro estável, botão **Reproduzir** funcional.
 - Loop: 5 pixels diferentes entre as extremidades (ruído de arredondamento), sem salto visível.
 - Console limpo: sem erros ou avisos de execução.
-- A cena não usa arquivos de imagem, SVG, emojis ou caracteres Unicode no desenho; a luz do
-  rosto é um gradiente recortado de iluminação, e todo o resto visível é ASCII.
+- A página não usa arquivos de imagem, SVG externo, emojis ou caracteres Unicode no desenho: a
+  sala e os objetos são ASCII; a personagem é desenhada em canvas, com contorno pontilhado e
+  textura de matriz de pontos na cabeça.
 
 O FPS é sempre medido, nunca inventado. Em headless o Chromium pode usar rasterização por
 software; em um navegador com GPU o desempenho tende a ser igual ou melhor. O painel **D** mostra
@@ -105,6 +110,8 @@ os valores reais da sessão.
   e o botão de tela cheia existem para isso.
 - A tela cheia limita a arte a 1120 px de largura para preservar a escala dos glifos; as bordas
   pretas fazem parte da apresentação.
-- O rosto usa uma luz creme recortada para o pelo; contorno, textura de pontos, olhos, nariz,
-  bigodes e laço são ASCII. É uma escolha de iluminação, não um asset de imagem.
+- A personagem não é feita de glifos ASCII: a sala é. O rosto, o vestido e o buquê usam traço
+  vetorial em canvas para garantir a leitura e o carinho da Hello Kitty; a cabeça mantém contorno
+  pontilhado e textura de matriz de pontos. A versão anterior, 100% ASCII, está no histórico do
+  git.
 - É uma peça de fã, feita como estudo de ASCII e luz; Hello Kitty é uma marca da Sanrio.
